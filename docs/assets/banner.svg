@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420" role="img" aria-label="EQForge — profile-driven audio for Linux">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#131315"/>
+      <stop offset="0.55" stop-color="#17171b"/>
+      <stop offset="1" stop-color="#131315"/>
+    </linearGradient>
+    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bec6de" stop-opacity="0.42"/>
+      <stop offset="0.7" stop-color="#bec6de" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#bec6de" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8e97b8"/>
+      <stop offset="0.55" stop-color="#d9dff0"/>
+      <stop offset="1" stop-color="#e2bbdb"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#2e2e37" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#bg)"/>
+  <rect width="1600" height="420" fill="url(#grid)"/>
+
+  <text x="800" y="210" fill="#e4e2e3" text-anchor="middle"
+        font-family="JetBrains Mono, Fira Code, monospace"
+        font-size="112" font-weight="700" letter-spacing="10">EQFORGE</text>
+  <text x="800" y="250" fill="#bec6de" text-anchor="middle"
+        font-family="JetBrains Mono, Fira Code, monospace"
+        font-size="17" letter-spacing="7">PROFILE-DRIVEN AUDIO FOR LINUX</text>
+
+  <g font-family="JetBrains Mono, Fira Code, monospace" font-size="13" fill="#9a9aa3">
+    <g transform="translate(414,276)">
+      <rect width="238" height="30" rx="15" fill="#1a1a1f" stroke="#2e2e37"/>
+      <text x="119" y="20" text-anchor="middle">C11 DSP · NO ALLOCS</text>
+    </g>
+    <g transform="translate(676,276)">
+      <rect width="248" height="30" rx="15" fill="#1a1a1f" stroke="#2e2e37"/>
+      <text x="124" y="20" text-anchor="middle">PIPEWIRE · JACK</text>
+    </g>
+    <g transform="translate(948,276)">
+      <rect width="238" height="30" rx="15" fill="#1a1a1f" stroke="#2e2e37"/>
+      <text x="119" y="20" text-anchor="middle">TUI · GUI · CLI</text>
+    </g>
+  </g>
+
+  <!-- response curve, kept clear of the chips -->
+  <path d="M0 392 C 80 392, 120 364, 200 364 S 300 380, 380 380 S 500 352, 590 352
+           S 700 382, 790 382 S 900 360, 980 360 S 1080 392, 1160 392
+           S 1270 378, 1350 378 S 1480 392, 1600 392 L1600 420 L0 420 Z"
+        fill="url(#curveFill)"/>
+  <path d="M0 392 C 80 392, 120 364, 200 364 S 300 380, 380 380 S 500 352, 590 352
+           S 700 382, 790 382 S 900 360, 980 360 S 1080 392, 1160 392
+           S 1270 378, 1350 378 S 1480 392, 1600 392"
+        fill="none" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+
+  <g stroke="#44444f" stroke-width="1" opacity="0.8">
+    <line x1="0" y1="392" x2="1600" y2="392" stroke-dasharray="2 10"/>
+    <line x1="200" y1="392" x2="200" y2="382"/>
+    <line x1="590" y1="392" x2="590" y2="382"/>
+    <line x1="980" y1="392" x2="980" y2="382"/>
+    <line x1="1350" y1="392" x2="1350" y2="382"/>
+  </g>
+</svg>
