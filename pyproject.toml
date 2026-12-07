@@ -27,6 +27,7 @@ dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
     "soundfile>=0.12",
+    "textual>=8.2,<9",
 ]
 
 [project.optional-dependencies]
@@ -47,6 +48,7 @@ include = ["eqforge*"]
 eqforge = [
     "profiles/presets/*.json",
     "gui/static/*",
+    "tui/*.tcss",
 ]
 
 [tool.pytest.ini_options]

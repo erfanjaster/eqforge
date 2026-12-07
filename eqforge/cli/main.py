@@ -2,6 +2,8 @@
 
 Usage overview (see docs/cli.md for the full manual):
 
+  eqforge                       open the interactive terminal UI
+  eqforge tui                   open the terminal UI explicitly
   eqforge analyze song.flac [--profile P] [--json]
   eqforge apply P in.wav out.wav [--normalize -16] [--bits 24]
   eqforge batch P dir/ [-o outdir]
@@ -25,6 +27,26 @@ from eqforge.errors import EQForgeError
 from eqforge.log import setup_logging
 
 
+def should_launch_tui(argv: list[str], *, stdin_tty: bool,
+                      stdout_tty: bool) -> bool:
+    """Bare `eqforge` is a launcher only on a real interactive terminal.
+
+    Subcommands and explicit flags stay scriptable, and piping/capturing
+    output keeps the old non-interactive help behavior instead of trying to
+    draw a full-screen interface into a pipe.
+    """
+    return not argv and stdin_tty and stdout_tty
+
+
+def _launch_tui() -> int:
+    from eqforge.tui import run_tui
+    return run_tui()
+
+
+def cmd_tui(args) -> int:  # noqa: ARG001 - argparse command signature
+    return _launch_tui()
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="eqforge",
@@ -39,12 +61,16 @@ def build_parser() -> argparse.ArgumentParser:
                         help="machine-readable output where supported")
     for a in common._actions:
         p._add_action(a)
-    sub = p.add_subparsers(dest="command", required=True,
+    sub = p.add_subparsers(dest="command", required=False,
                            parser_class=type(p))
 
     def add_parser(name, **kw):
         kw.setdefault("parents", [common])
         return sub.add_parser(name, **kw)
+
+    # ---- terminal UI ----
+    sp = add_parser("tui", help="open the interactive terminal interface")
+    sp.set_defaults(fn=cmd_tui)
 
     # ---- audio ----
     from eqforge.cli import commands_audio as ca
@@ -245,8 +271,17 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if should_launch_tui(argv, stdin_tty=sys.stdin.isatty(),
+                         stdout_tty=sys.stdout.isatty()):
+        return _launch_tui()
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command is None:
+        # Pipes, redirects and scripts get a useful overview, never a TUI
+        # escape sequence. Interactive users with global flags still get help.
+        parser.print_help()
+        return 0
     setup_logging(verbose=args.verbose, quiet=args.quiet,
                   log_file=args.command not in ("version",))
     if args.json:
